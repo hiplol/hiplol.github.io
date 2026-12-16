@@ -242,24 +242,24 @@
 
   <div class="panel" id="controlPanel">
     <h3>Control Center</h3>
-    <div class="sub">50+ фишек: темы, фон, фильтры, режимы, звуки, настройки сохраняются.</div>
+    <div class="sub">50+ features: themes, background, filters, modes, sounds. Settings are saved.</div>
     <div class="pgrid">
-      <div class="pitem"><label>Курсорный glow <input type="checkbox" id="tGlow" checked></label></div>
-      <div class="pitem"><label>Частицы/звёзды <input type="checkbox" id="tParticles"></label></div>
+      <div class="pitem"><label>Cursor glow <input type="checkbox" id="tGlow" checked></label></div>
+      <div class="pitem"><label>Particles/stars <input type="checkbox" id="tParticles"></label></div>
       <div class="pitem"><label>Matrix rain <input type="checkbox" id="tMatrix"></label></div>
-      <div class="pitem"><label>Звуки кликов <input type="checkbox" id="tSound"></label></div>
-      <div class="pitem"><label>Tilt карточек <input type="checkbox" id="tTilt" checked></label></div>
+      <div class="pitem"><label>Click sounds <input type="checkbox" id="tSound"></label></div>
+      <div class="pitem"><label>Card tilt <input type="checkbox" id="tTilt" checked></label></div>
       <div class="pitem"><label>Sparkles <input type="checkbox" id="tSparks" checked></label></div>
       <div class="pitem"><label>Reduced motion <input type="checkbox" id="tMotion"></label></div>
       <div class="pitem"><label>Light mode <input type="checkbox" id="tLight"></label></div>
-      <div class="pitem"><label>Компактный режим <input type="checkbox" id="tCompact"></label></div>
-      <div class="pitem"><label>Скрыть теги <input type="checkbox" id="tHideTags"></label></div>
-      <div class="pitem"><label>Показать сетку фона <input type="checkbox" id="tGrid" checked></label></div>
-      <div class="pitem"><label>Показать орбы <input type="checkbox" id="tOrbs" checked></label></div>
-      <div class="pitem"><div class="row"><span style="font-size:12px;color:#dce7f3">Акцент вручную</span><input type="color" id="accentPicker" value="#a3e635"></div><button id="applyAccent">Применить акцент</button></div>
-      <div class="pitem"><label style="display:block">Размер шрифта <span id="fontVal">100%</span></label><input type="range" id="fontSize" min="90" max="120" value="100"></div>
-      <div class="pitem"><button id="copyThemeBtn">Скопировать тему</button><button id="copyLinkBtn">Скопировать ссылку</button></div>
-      <div class="pitem"><button id="resetSettings">Сбросить настройки</button><button id="openCmdk">Command Palette (Ctrl+K)</button></div>
+      <div class="pitem"><label>Compact mode <input type="checkbox" id="tCompact"></label></div>
+      <div class="pitem"><label>Hide tags <input type="checkbox" id="tHideTags"></label></div>
+      <div class="pitem"><label>Show background grid <input type="checkbox" id="tGrid" checked></label></div>
+      <div class="pitem"><label>Show orbs <input type="checkbox" id="tOrbs" checked></label></div>
+      <div class="pitem"><div class="row"><span style="font-size:12px;color:#dce7f3">Custom accent</span><input type="color" id="accentPicker" value="#a3e635"></div><button id="applyAccent">Apply accent</button></div>
+      <div class="pitem"><label style="display:block">Font size <span id="fontVal">100%</span></label><input type="range" id="fontSize" min="90" max="120" value="100"></div>
+      <div class="pitem"><button id="copyThemeBtn">Copy theme</button><button id="copyLinkBtn">Copy link</button></div>
+      <div class="pitem"><button id="resetSettings">Reset settings</button><button id="openCmdk">Command Palette (Ctrl+K)</button></div>
     </div>
   </div>
   <div class="control-dock">
@@ -302,7 +302,7 @@
                 <div class="profile-handle">github.com/hiplol</div>
               </div>
             </div>
-            <p class="profile-note">I like building tools that feel simple on the outside and smart on the inside. Тема сайта меняется каждый день (366 вариаций).</p>
+            <p class="profile-note">I like building tools that feel simple on the outside and smart on the inside. The site theme changes every day (366 variations).</p>
             <div class="chips">
               <span class="chip lime">Python</span>
               <span class="chip">JavaScript</span>
@@ -311,18 +311,18 @@
               <span class="chip">Algorithms</span>
             </div>
             <div class="theme-lab">
-              <h3>Theme Lab (366 дней)</h3>
+              <h3>Theme Lab (366 days)</h3>
               <div class="theme-row">
                 <input id="daySlider" type="range" min="1" max="366" value="1">
-                <button id="todayTheme">Сегодня</button>
+                <button id="todayTheme">Today</button>
                 <button id="randomTheme">Random</button>
               </div>
-              <div class="theme-meta" id="themeMeta">День года: —</div>
+              <div class="theme-meta" id="themeMeta">Day of year: —</div>
             </div>
             <div class="hero-card-interactive">
-              <div class="line"><span>Интерактив</span><span class="v">hover / click / slider</span></div>
-              <div class="line"><span>Фон</span><span class="v" id="bgMood">—</span></div>
-              <div class="line"><span>Тема</span><span class="v" id="themeNameMini">—</span></div>
+              <div class="line"><span>Interactive</span><span class="v">hover / click / slider</span></div>
+              <div class="line"><span>Background</span><span class="v" id="bgMood">—</span></div>
+              <div class="line"><span>Theme</span><span class="v" id="themeNameMini">—</span></div>
             </div>
           </div>
 
@@ -345,23 +345,23 @@
       </div>
 
       <div class="toolbar">
-        <input id="projectSearch" placeholder="Поиск проекта..." aria-label="Поиск проекта">
+        <input id="projectSearch" placeholder="Search projects..." aria-label="Search projects">
         <select id="sortProjects">
-          <option value="featured">Сначала featured</option>
-          <option value="name">По имени</option>
-          <option value="new">В обратном порядке</option>
+          <option value="featured">Featured first</option>
+          <option value="name">By name</option>
+          <option value="new">Reverse order</option>
         </select>
-        <button class="chipbtn" id="filterAll">Все</button>
-        <button class="chipbtn" id="filterFav">★ Избранное</button>
-        <button class="chipbtn" id="filterDemo">С демо</button>
-        <button class="chipbtn" id="randomProject">Случайный проект</button>
+        <button class="chipbtn" id="filterAll">All</button>
+        <button class="chipbtn" id="filterFav">★ Favorites</button>
+        <button class="chipbtn" id="filterDemo">With demo</button>
+        <button class="chipbtn" id="randomProject">Random project</button>
       </div>
       <div class="meta-bar" id="metaBar">
-        <span class="meta-pill" id="projectsCount">Проектов: 0</span>
-        <span class="meta-pill" id="favCount">Избранное: 0</span>
-        <span class="meta-pill" id="visitCount">Визитов: 0</span>
+        <span class="meta-pill" id="projectsCount">Projects: 0</span>
+        <span class="meta-pill" id="favCount">Favorites: 0</span>
+        <span class="meta-pill" id="visitCount">Visits: 0</span>
         <span class="meta-pill" id="clockPill">00:00:00</span>
-        <span class="meta-pill" id="greetingPill">Привет!</span>
+        <span class="meta-pill" id="greetingPill">Hello!</span>
       </div>
       <div class="grid" id="projects-grid"></div>
     </section>
@@ -472,7 +472,7 @@
         const meta = document.getElementById('themeMeta');
         const nameMini = document.getElementById('themeNameMini');
         const moodEl = document.getElementById('bgMood');
-        if(meta) meta.textContent = `День года: ${doy}/${totalDays} • ${key} • ${themeName}`;
+        if(meta) meta.textContent = `Day of year: ${doy}/${totalDays} • ${key} • ${themeName}`;
         if(nameMini) nameMini.textContent = themeName;
         if(moodEl) moodEl.textContent = mood;
         let badge = document.getElementById('themeBadge');
@@ -539,9 +539,9 @@
 
     function updateGreeting(){
       const h=new Date().getHours();
-      const g = h<6?'Ночная сессия кодинга':h<12?'Доброе утро':h<18?'Добрый день':'Добрый вечер';
+      const g = h<6?'Late-night coding session':h<12?'Good morning':h<18?'Good afternoon':'Good evening';
       $('greetingPill').textContent = g;
-      const msg = `${g}. Я строю проекты, которые полезны людям.`;
+      const msg = `${g}. I build projects that are useful to people.`;
       const el=$('typewriter'); el.textContent='';
       let i=0; clearInterval(updateGreeting._tw);
       if(state.settings.motion){ el.textContent=msg; return; }
@@ -549,7 +549,7 @@
     }
     function updateClock(){ const d=new Date(); $('clockPill').textContent = d.toLocaleTimeString([], {hour:'2-digit',minute:'2-digit',second:'2-digit'}); }
 
-    const visits = store.get('visits',0) + 1; store.set('visits', visits); $('visitCount').textContent = 'Визитов: '+visits;
+    const visits = store.get('visits',0) + 1; store.set('visits', visits); $('visitCount').textContent = 'Visits: '+visits;
 
     function updateScroll(){
       const h=document.documentElement; const p=(h.scrollTop/(h.scrollHeight-h.clientHeight))*100;
@@ -597,7 +597,7 @@
         <div class="card-footer" style="margin-top:18px">
           ${p.demo?`<a class="btn btn-demo" href="${p.demo}" target="_blank" rel="noopener">Live demo ${iconLink}</a>`:''}
           ${p.repo?`<a class="btn btn-ghost" href="${p.repo}" target="_blank" rel="noopener">Source ${iconGithub}</a>`:''}
-          <button class="btn btn-secondary" id="modalFavBtn">${state.favorites.includes(p.title)?'★ В избранном':'☆ В избранное'}</button>
+          <button class="btn btn-secondary" id="modalFavBtn">${state.favorites.includes(p.title)?'★ In favorites':'☆ Add to favorites'}</button>
         </div>`;
       $('projectModal').classList.add('open');
       setTimeout(()=>{ const b=$('modalFavBtn'); if(b) b.onclick=()=>{ const t=p.title; const i=state.favorites.indexOf(t); if(i>=0) state.favorites.splice(i,1); else state.favorites.push(t); saveFavs(); renderProjects(); openModal(p); }; },0);
@@ -605,9 +605,9 @@
 
     function renderProjects(){
       const list=getFiltered();
-      $('projectsCount').textContent = `Проектов: ${list.length}/${projects.length}`;
-      $('favCount').textContent = `Избранное: ${state.favorites.length}`;
-      if(!list.length){ grid.innerHTML='<div class="empty-state">Ничего не найдено. Попробуйте другой фильтр.</div>'; return; }
+      $('projectsCount').textContent = `Projects: ${list.length}/${projects.length}`;
+      $('favCount').textContent = `Favorites: ${state.favorites.length}`;
+      if(!list.length){ grid.innerHTML='<div class="empty-state">Nothing found. Try another filter.</div>'; return; }
       grid.innerHTML = list.map((p,index)=>{
         const tags=(p.tags||[]).map(t=>`<span class="tag">${t}</span>`).join('');
         const demo=p.demo?`<a class="btn btn-demo" href="${p.demo}" target="_blank" rel="noopener">Live demo ${iconLink}</a>`:'';
@@ -622,7 +622,7 @@
               <div class="project-icon">${icon}</div>
               <div style="display:flex;gap:8px;align-items:center">
                 ${badge}
-                <button class="fav-btn ${fav?'active':''}" data-fav="${p.title.replace(/"/g,'&quot;')}" title="В избранное">${fav?'★':'☆'}</button>
+                <button class="fav-btn ${fav?'active':''}" data-fav="${p.title.replace(/"/g,'&quot;')}" title="Add to favorites">${fav?'★':'☆'}</button>
               </div>
             </div>
             <h3 class="card-title">${p.title}</h3>
@@ -630,8 +630,8 @@
             <div class="tags">${tags}</div>
             <div class="card-footer">${demo}${repo}</div>
             <div class="project-actions">
-              <button class="mini-btn" data-quick="${p.title.replace(/"/g,'&quot;')}">Быстрый просмотр</button>
-              <button class="mini-btn" data-copy="${(p.demo||p.repo||'').replace(/"/g,'&quot;')}">Копировать ссылку</button>
+              <button class="mini-btn" data-quick="${p.title.replace(/"/g,'&quot;')}">Quick view</button>
+              <button class="mini-btn" data-copy="${(p.demo||p.repo||'').replace(/"/g,'&quot;')}">Copy link</button>
             </div>
           </article>`;
       }).join('');
@@ -673,10 +673,10 @@
     // bindings
     [['tGlow','glow'],['tParticles','particles'],['tMatrix','matrix'],['tSound','sound'],['tTilt','tilt'],['tSparks','sparks'],['tMotion','motion'],['tLight','light'],['tCompact','compact'],['tHideTags','hideTags'],['tGrid','grid'],['tOrbs','orbs']].forEach(([id,key])=>{ $(id).addEventListener('change', e=>{ state.settings[key]=e.target.checked; applySettings(); toast(key+': '+(e.target.checked?'on':'off')); }); });
     $('fontSize').addEventListener('input', e=>{ state.settings.font=parseInt(e.target.value,10); applySettings(); });
-    $('applyAccent').onclick=()=>{ state.settings.accent=$('accentPicker').value; applySettings(); toast('Акцент применён'); };
-    $('copyThemeBtn').onclick=async ()=>{ try{ await navigator.clipboard.writeText(JSON.stringify(window.__dailyTheme||{},null,2)); toast('Тема скопирована'); }catch{ toast('Ошибка копирования'); } };
-    $('copyLinkBtn').onclick=async ()=>{ try{ await navigator.clipboard.writeText(location.href); toast('Ссылка скопирована'); }catch{ toast('Ошибка копирования'); } };
-    $('resetSettings').onclick=()=>{ localStorage.removeItem('siteSettings'); state.settings={glow:true,particles:false,matrix:false,sound:false,tilt:true,sparks:true,motion:false,light:false,compact:false,hideTags:false,grid:true,orbs:true,font:100,accent:''}; applySettings(); toast('Настройки сброшены'); };
+    $('applyAccent').onclick=()=>{ state.settings.accent=$('accentPicker').value; applySettings(); toast('Accent applied'); };
+    $('copyThemeBtn').onclick=async ()=>{ try{ await navigator.clipboard.writeText(JSON.stringify(window.__dailyTheme||{},null,2)); toast('Theme copied'); }catch{ toast('Copy failed'); } };
+    $('copyLinkBtn').onclick=async ()=>{ try{ await navigator.clipboard.writeText(location.href); toast('Link copied'); }catch{ toast('Copy failed'); } };
+    $('resetSettings').onclick=()=>{ localStorage.removeItem('siteSettings'); state.settings={glow:true,particles:false,matrix:false,sound:false,tilt:true,sparks:true,motion:false,light:false,compact:false,hideTags:false,grid:true,orbs:true,font:100,accent:''}; applySettings(); toast('Settings reset'); };
     $('openPanel').onclick=()=>$('controlPanel').classList.toggle('open');
     $('dockRandomTheme').onclick=()=>{ $('randomTheme').click(); $('controlPanel').classList.remove('open'); };
     $('dockCmdk').onclick=()=>openCmdk();
@@ -687,13 +687,13 @@
     $('sortProjects').addEventListener('change', e=>{ state.sort=e.target.value; renderProjects(); });
     function setFilter(f){ state.filter=f; ['filterAll','filterFav','filterDemo'].forEach(id=>$(id).classList.remove('active')); ({all:'filterAll',fav:'filterFav',demo:'filterDemo'}[f] && $({all:'filterAll',fav:'filterFav',demo:'filterDemo'}[f]).classList.add('active')); renderProjects(); }
     $('filterAll').onclick=()=>setFilter('all'); $('filterFav').onclick=()=>setFilter('fav'); $('filterDemo').onclick=()=>setFilter('demo'); $('filterAll').classList.add('active');
-    $('randomProject').onclick=()=>{ const list=getFiltered(); if(!list.length) return; const p=list[Math.floor(Math.random()*list.length)]; openModal(p); toast('Случайный проект: '+p.title); };
+    $('randomProject').onclick=()=>{ const list=getFiltered(); if(!list.length) return; const p=list[Math.floor(Math.random()*list.length)]; openModal(p); toast('Random project: '+p.title); };
 
     document.addEventListener('click', async (e)=>{
       const fav=e.target.closest('[data-fav]');
-      if(fav){ const t=fav.dataset.fav; const i=state.favorites.indexOf(t); if(i>=0) state.favorites.splice(i,1); else state.favorites.push(t); saveFavs(); renderProjects(); toast(i>=0?'Убрано из избранного':'Добавлено в избранное'); return; }
+      if(fav){ const t=fav.dataset.fav; const i=state.favorites.indexOf(t); if(i>=0) state.favorites.splice(i,1); else state.favorites.push(t); saveFavs(); renderProjects(); toast(i>=0?'Removed from favorites':'Added to favorites'); return; }
       const copy=e.target.closest('[data-copy]');
-      if(copy){ const url=copy.dataset.copy; if(!url){toast('Нет ссылки'); return;} try{ await navigator.clipboard.writeText(url); toast('Ссылка скопирована'); }catch{ toast('Не удалось скопировать'); } return; }
+      if(copy){ const url=copy.dataset.copy; if(!url){toast('No link'); return;} try{ await navigator.clipboard.writeText(url); toast('Link copied'); }catch{ toast('Copy failed'); } return; }
       const quick=e.target.closest('[data-quick]');
       if(quick){ const p=projects.find(x=>x.title===quick.dataset.quick); if(p) openModal(p); return; }
       const t=e.target.closest('a,button,.card,.dock-btn,.chipbtn'); if(t){ burst(e.clientX,e.clientY); beep(440+Math.random()*220); }
@@ -741,7 +741,7 @@
     const printBtn=document.createElement('a'); printBtn.href='#'; printBtn.textContent='Print'; printBtn.onclick=(e)=>{e.preventDefault(); window.print();}; document.querySelector('.footer-links').appendChild(printBtn);
     function updateActiveNav(){ const y=scrollY+120; const proj=$('projects'); const links=document.querySelectorAll('.nav-links a[href^="#"]'); links.forEach(a=>{ const id=a.getAttribute('href').slice(1); const el=document.getElementById(id); if(!el) return; const on = el.offsetTop<=y && (el.offsetTop+el.offsetHeight)>y; a.style.color = on?getComputedStyle(document.documentElement).getPropertyValue('--accent'):''; }); }
     window.addEventListener('scroll', updateActiveNav, {passive:true});
-    document.addEventListener('click', async (e)=>{ if(e.target.closest('#themeBadge')){ try{ await navigator.clipboard.writeText(JSON.stringify(window.__dailyTheme||{},null,2)); toast('Тема скопирована'); }catch{} } });
+    document.addEventListener('click', async (e)=>{ if(e.target.closest('#themeBadge')){ try{ await navigator.clipboard.writeText(JSON.stringify(window.__dailyTheme||{},null,2)); toast('Theme copied'); }catch{} } });
 
     const contactBtn=document.createElement('a'); contactBtn.className='btn btn-secondary'; contactBtn.href='https://github.com/hiplol'; contactBtn.target='_blank'; contactBtn.rel='noopener'; contactBtn.innerHTML='<svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"/></svg>Contact'; document.querySelector('.hero-actions').appendChild(contactBtn);
     function animateCounters(){ document.querySelectorAll('.stat .num').forEach(el=>{ if(el.dataset.done) return; const text=el.textContent.trim(); const m=text.match(/^(\d+)/); if(!m) return; el.dataset.done='1'; const target=parseInt(m[1],10); let v=0; const step=Math.max(1,Math.ceil(target/30)); const t=setInterval(()=>{ v=Math.min(target,v+step); const span=el.querySelector('span'); if(span) span.textContent=String(v); else el.innerHTML = `<span>${v}</span>+`; if(v>=target){ if(span) span.textContent=String(target); clearInterval(t);} }, 35); }); }
@@ -751,7 +751,7 @@
     // init
     updateGreeting(); updateClock(); setInterval(updateClock,1000);
     applySettings(); updateScroll(); updateActiveNav();
-    setTimeout(()=>toast('Добро пожаловать! Нажми Ctrl+K или кнопку Controls'), 900);
+    setTimeout(()=>toast('Welcome! Press Ctrl+K or the Controls button'), 900);
 </script>
 </body>
 </html>

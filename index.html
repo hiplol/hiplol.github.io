@@ -502,7 +502,7 @@
       "Turning coffee into code","Works on my machine","Probably debugging...","Ctrl+Z enthusiast","Compiling ideas...","Running on caffeine and curiosity"
     ];
     const projects = [
-      { title: "Ejudger", description: "A smart tool that analyzes source code to detect AI-generated and suspicious submissions in Ejudge. Combines ML signals, stylometry, author profiling, and a review workflow for judges.", tags: ["Python", "ML", "Ejudge", "FastAPI"], demo: "https://every-beers-retire.reverse.lol", featured: true, icon: "shield" },
+      { title: "Ejudger", description: "A smart tool that analyzes source code to detect AI-generated and suspicious submissions in Ejudge. Combines ML signals, stylometry, author profiling, and a review workflow for judges.", tags: ["Python", "ML", "Ejudge", "FastAPI"], demo: "https://proud-hounds-sell.reverse.lol", featured: true, icon: "shield" },
       { title: "Project Present", description: "Presentation site for the Ejudger project — a visual defense/demo page explaining the problem, architecture, and product flow.", tags: ["HTML", "Presentation", "UI"], demo: "https://hiplol.github.io/project_present/", repo: "https://github.com/hiplol/project_present", icon: "slides" },
       { title: "Code Tinder", description: "Tinder-style code review for student submissions. Drop a zip, get cards sorted by similarity, inspect line-level diffs, and export decisions. Runs fully in-browser.", tags: ["JavaScript", "Algorithms", "Privacy"], demo: "https://hiplol.github.io/codetinder/", repo: "https://github.com/hiplol/codetinder", icon: "code" },
       { title: "Neon Runner", description: "Endless browser platformer with jump-and-dodge gameplay, coins, a shop, and persistent upgrades.", tags: ["JavaScript", "Canvas", "Game"], demo: "https://hiplol.github.io/neon-runner/", repo: "https://github.com/hiplol/neon-runner", icon: "game" },
@@ -583,8 +583,15 @@
       document.querySelectorAll('.card').forEach(card=>{
         card.onmousemove = null; card.onmouseleave = null;
         if(!state.settings.tilt || state.settings.motion) return;
-        card.addEventListener('mousemove', (e)=>{ const r=card.getBoundingClientRect(); const x=(e.clientX-r.left)/r.width-0.5; const y=(e.clientY-r.top)/r.height-0.5; card.style.transform=`perspective(900px) rotateY(${x*6}deg) rotateX(${-y*6}deg) translateY(-7px)`; });
-        card.addEventListener('mouseleave', ()=>{ card.style.transform=''; });
+        card.addEventListener('mousemove', (e)=>{
+          if(window.gravityMode && window.gravityMode.on) return;
+          const r=card.getBoundingClientRect(); const x=(e.clientX-r.left)/r.width-0.5; const y=(e.clientY-r.top)/r.height-0.5;
+          card.style.transform=`perspective(900px) rotateY(${x*6}deg) rotateX(${-y*6}deg) translateY(-7px)`;
+        });
+        card.addEventListener('mouseleave', ()=>{
+          if(window.gravityMode && window.gravityMode.on) return;
+          card.style.transform='';
+        });
       });
     }
     window.__attachTilt = attachTiltToCards;
@@ -637,6 +644,7 @@
       }).join('');
       observeCards();
       attachTiltToCards();
+      if(window.__reapplyGravity) window.__reapplyGravity();
     }
 
     function burst(x,y){ if(!state.settings.sparks) return; const accent=getComputedStyle(document.documentElement).getPropertyValue('--accent').trim()||'#a3e635'; for(let i=0;i<12;i++){ const s=document.createElement('span'); s.className='spark'; s.style.left=x+'px'; s.style.top=y+'px'; s.style.background=accent; s.style.boxShadow=`0 0 10px ${accent}`; document.body.appendChild(s); const dx=(Math.random()-0.5)*140, dy=(Math.random()-0.5)*140, sc=0.4+Math.random()*0.8; s.animate([{transform:'translate(-50%,-50%) scale(1)',opacity:1},{transform:`translate(calc(-50% + ${dx}px), calc(-50% + ${dy}px)) scale(${sc})`,opacity:0}],{duration:700+Math.random()*300,easing:'cubic-bezier(.2,.8,.2,1)'}).onfinish=()=>s.remove(); } }
@@ -676,7 +684,20 @@
     $('applyAccent').onclick=()=>{ state.settings.accent=$('accentPicker').value; applySettings(); toast('Accent applied'); };
     $('copyThemeBtn').onclick=async ()=>{ try{ await navigator.clipboard.writeText(JSON.stringify(window.__dailyTheme||{},null,2)); toast('Theme copied'); }catch{ toast('Copy failed'); } };
     $('copyLinkBtn').onclick=async ()=>{ try{ await navigator.clipboard.writeText(location.href); toast('Link copied'); }catch{ toast('Copy failed'); } };
-    $('resetSettings').onclick=()=>{ localStorage.removeItem('siteSettings'); state.settings={glow:true,particles:false,matrix:false,sound:false,tilt:true,sparks:true,motion:false,light:false,compact:false,hideTags:false,grid:true,orbs:true,font:100,accent:''}; applySettings(); toast('Settings reset'); };
+    $('resetSettings').onclick=()=>{
+      localStorage.removeItem('siteSettings');
+      state.settings={glow:true,particles:false,matrix:false,sound:false,tilt:true,sparks:true,motion:false,light:false,compact:false,hideTags:false,grid:true,orbs:true,font:100,accent:''};
+      try{ discoMode(false); }catch{}
+      try{ rainMode(false); }catch{}
+      try{ snowMode(false); }catch{}
+      try{ if(window.gravityMode && window.gravityMode.on) window.gravityMode(false); }catch{}
+      try{ speedMode('normal'); }catch{}
+      document.body.style.filter='';
+      const m=document.querySelector('main'); if(m) m.style.filter='';
+      document.title='hiplol — developer portfolio';
+      applySettings();
+      toast('Settings reset');
+    };
     $('openPanel').onclick=()=>$('controlPanel').classList.toggle('open');
     $('dockRandomTheme').onclick=()=>{ $('randomTheme').click(); $('controlPanel').classList.remove('open'); };
     $('dockCmdk').onclick=()=>openCmdk();
@@ -747,6 +768,169 @@
     function animateCounters(){ document.querySelectorAll('.stat .num').forEach(el=>{ if(el.dataset.done) return; const text=el.textContent.trim(); const m=text.match(/^(\d+)/); if(!m) return; el.dataset.done='1'; const target=parseInt(m[1],10); let v=0; const step=Math.max(1,Math.ceil(target/30)); const t=setInterval(()=>{ v=Math.min(target,v+step); const span=el.querySelector('span'); if(span) span.textContent=String(v); else el.innerHTML = `<span>${v}</span>+`; if(v>=target){ if(span) span.textContent=String(target); clearInterval(t);} }, 35); }); }
     setTimeout(animateCounters, 300);
     const styleFocus=document.createElement('style'); styleFocus.textContent=':focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:8px}'; document.head.appendChild(styleFocus);
+
+    // =================== HIDDEN EASTER EGGS ===================
+    const egg = {
+      buf:'', timer:null,
+      push(ch){ this.buf=(this.buf+ch.toLowerCase()).slice(-20); clearTimeout(this.timer); this.timer=setTimeout(()=>this.buf='',1500); return this.buf; },
+      match(word){ return this.buf.endsWith(word); }
+    };
+    function confettiBurst(count=120){
+      const colors=['#a3e635','#7dd3fc','#f472b6','#fbbf24','#ffffff','#c084fc'];
+      for(let i=0;i<count;i++){
+        const s=document.createElement('span'); s.style.cssText='position:fixed;top:-10px;width:8px;height:12px;pointer-events:none;z-index:9999;opacity:.9';
+        s.style.left=(Math.random()*100)+'vw'; s.style.background=colors[i%colors.length]; s.style.transform=`rotate(${Math.random()*360}deg)`;
+        document.body.appendChild(s);
+        const dx=(Math.random()-0.5)*120; const dur=1800+Math.random()*1800;
+        s.animate([{transform:`translate(0,0) rotate(0deg)`,opacity:1},{transform:`translate(${dx}px, ${innerHeight+40}px) rotate(${720*Math.random()}deg)`,opacity:0.9}],{duration:dur,easing:'cubic-bezier(.2,.7,.2,1)'}).onfinish=()=>s.remove();
+      }
+    }
+    function rainMode(on){
+      if(on===undefined) on=!rainMode.on; rainMode.on=on;
+      let c=document.getElementById('rainCanvas');
+      if(!c){ c=document.createElement('canvas'); c.id='rainCanvas'; c.style.cssText='position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.35'; document.body.appendChild(c); }
+      c.style.display = on?'block':'none';
+      if(rainMode.raf) cancelAnimationFrame(rainMode.raf);
+      if(!on) return;
+      const ctx=c.getContext('2d'); const resize=()=>{c.width=innerWidth;c.height=innerHeight;}; resize();
+      if(!rainMode._resizeBound){ rainMode._resizeBound=true; window.addEventListener('resize',resize); }
+      const drops=Array.from({length:140},()=>({x:Math.random()*innerWidth,y:Math.random()*innerHeight,l:10+Math.random()*20,v:2+Math.random()*4}));
+      const draw=()=>{ if(!rainMode.on) return; ctx.clearRect(0,0,c.width,c.height); ctx.strokeStyle=getComputedStyle(document.documentElement).getPropertyValue('--accent')||'#a3e635'; ctx.globalAlpha=0.35; ctx.lineWidth=1; drops.forEach(d=>{ ctx.beginPath(); ctx.moveTo(d.x,d.y); ctx.lineTo(d.x,d.y+d.l); ctx.stroke(); d.y+=d.v; d.x+=0.4; if(d.y>c.height){d.y=-20; d.x=Math.random()*c.width;} if(d.x>c.width) d.x=0; }); ctx.globalAlpha=1; rainMode.raf=requestAnimationFrame(draw); };
+      draw();
+    }
+    function snowMode(on){
+      if(on===undefined) on=!snowMode.on; snowMode.on=on;
+      let c=document.getElementById('snowCanvas');
+      if(!c){ c=document.createElement('canvas'); c.id='snowCanvas'; c.style.cssText='position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.7'; document.body.appendChild(c); }
+      c.style.display = on?'block':'none';
+      if(snowMode.raf) cancelAnimationFrame(snowMode.raf);
+      if(!on) return;
+      const ctx=c.getContext('2d'); const resize=()=>{c.width=innerWidth;c.height=innerHeight;}; resize();
+      if(!snowMode._resizeBound){ snowMode._resizeBound=true; window.addEventListener('resize',resize); }
+      const flakes=Array.from({length:120},()=>({x:Math.random()*innerWidth,y:Math.random()*innerHeight,r:1+Math.random()*2.5,v:0.4+Math.random()*1.2,d:Math.random()*1.5}));
+      const draw=()=>{ if(!snowMode.on) return; ctx.clearRect(0,0,c.width,c.height); ctx.fillStyle='rgba(255,255,255,0.8)'; flakes.forEach(f=>{ ctx.beginPath(); ctx.arc(f.x,f.y,f.r,0,Math.PI*2); ctx.fill(); f.y+=f.v; f.x+=Math.sin(f.y*0.01)*0.4; if(f.y>c.height){f.y=-5; f.x=Math.random()*c.width;} }); snowMode.raf=requestAnimationFrame(draw); };
+      draw();
+    }
+    function discoMode(on){
+      if(on===undefined) on=!discoMode.on; discoMode.on=on; clearInterval(discoMode.t);
+      if(!on){
+        const t=window.__dailyTheme; if(t && t.accent) document.documentElement.style.setProperty('--accent', t.accent);
+        if(state.settings.accent) document.documentElement.style.setProperty('--accent', state.settings.accent);
+        toast('Disco off'); return;
+      }
+      toast('Disco mode on');
+      discoMode.t=setInterval(()=>{ const h=Math.floor(Math.random()*360); document.documentElement.style.setProperty('--accent', `hsl(${h} 85% 62%)`); }, 180);
+    }
+    function retroMode(on){
+      if(on===undefined) on=!document.body.classList.contains('retro-mode'); document.body.classList.toggle('retro-mode', on);
+      let st=document.getElementById('retroStyle');
+      if(!st){ st=document.createElement('style'); st.id='retroStyle'; st.textContent=`body.retro-mode{filter:sepia(.2) saturate(1.3) contrast(1.05)} body.retro-mode *{font-family: "Courier New", monospace !important; letter-spacing:.02em}`; document.head.appendChild(st); }
+      toast(on?'Retro mode on':'Retro mode off');
+    }
+    function invertMode(){ document.body.style.filter = document.body.style.filter==='invert(1) hue-rotate(180deg)' ? '' : 'invert(1) hue-rotate(180deg)'; toast('Invert toggled'); }
+    function zenMode(){ zenMode.on=!zenMode.on; document.querySelector('.control-dock').style.display = zenMode.on?'none':''; document.getElementById('themeBadge')?.style && (document.getElementById('themeBadge').style.display = zenMode.on?'none':''); document.querySelector('.toolbar').style.display = zenMode.on?'none':''; document.getElementById('metaBar').style.display = zenMode.on?'none':''; toast(zenMode.on?'Zen mode on':'Zen mode off'); }
+    function glitchTitle(){
+      const h1=document.querySelector('h1'); if(!h1) return;
+      h1.animate([{transform:'translate(0,0)',filter:'none'},{transform:'translate(-2px,1px)',filter:'hue-rotate(40deg)'},{transform:'translate(2px,-1px)',filter:'hue-rotate(-40deg)'},{transform:'translate(0,0)',filter:'none'}],{duration:250,iterations:6});
+      toast('Glitch!');
+    }
+    function showDebug(){
+      const t=window.__dailyTheme||{}; const s=state.settings;
+      openModalLike('Debug / Easter Eggs', `<pre style="white-space:pre-wrap;color:#d7e3f2;font:12px/1.6 monospace;background:rgba(0,0,0,.25);padding:14px;border-radius:12px;overflow:auto">${JSON.stringify({theme:t,settings:s,visits:store.get('visits',0),favorites:state.favorites},null,2)}</pre>
+      <p style="margin-top:12px;color:#b8c6d8;font-size:13px">Hidden commands: <b>party</b>, <b>matrix</b>, <b>rain</b>, <b>snow</b>, <b>disco</b>, <b>retro</b>, <b>invert</b>, <b>zen</b>, <b>glitch</b>, <b>debug</b>, <b>reset</b>, <b>fps</b>, <b>confetti</b>, <b>gravity</b> (toggle), <b>blur</b>, <b>slow</b>, <b>fast</b>, <b>normal</b>, <b>title</b>. Also try logo/avatar/footer clicks and URL hashes (#party #matrix #snow #rain #debug #retro #zen).</p>`);
+    }
+    function openModalLike(title, html){ $('modalBody').innerHTML = `<h3>${title}</h3><div>${html}</div>`; $('projectModal').classList.add('open'); }
+    function fpsMode(on){
+      if(on===undefined) on=!fpsMode.on; fpsMode.on=on;
+      let el=document.getElementById('fpsBox');
+      if(!el){ el=document.createElement('div'); el.id='fpsBox'; el.style.cssText='position:fixed;left:16px;top:60px;z-index:120;padding:8px 10px;border-radius:10px;background:rgba(0,0,0,.65);color:#a3e635;font:12px monospace;border:1px solid rgba(255,255,255,.1);display:none'; document.body.appendChild(el); }
+      el.style.display=on?'block':'none';
+      if(!on) return;
+      let last=performance.now(), frames=0;
+      const loop=(t)=>{ if(!fpsMode.on) return; frames++; if(t-last>=500){ el.textContent='FPS: '+Math.round(frames*1000/(t-last)); frames=0; last=t; } requestAnimationFrame(loop); };
+      requestAnimationFrame(loop);
+      toast('FPS counter on');
+    }
+    function gravityMode(on){
+      if(on===undefined) on=!gravityMode.on;
+      gravityMode.on = on;
+      const targets = () => document.querySelectorAll('.card,.profile-card,.stat,.btn,.chip,.project-icon,.badge');
+      if(!on){
+        targets().forEach(el=>{ el.style.transition='transform .5s ease'; el.style.transform=''; setTimeout(()=>{ if(!gravityMode.on) el.style.transition=''; }, 550); });
+        toast('Gravity off');
+        return;
+      }
+      toast('Gravity on');
+      targets().forEach((el,i)=>{
+        const dy = 18 + Math.random()*70;
+        const rot = (Math.random()-0.5)*10;
+        el.style.transition = `transform ${600+Math.random()*500}ms cubic-bezier(.2,.8,.2,1)`;
+        el.style.transform = `translateY(${dy}px) rotate(${rot}deg)`;
+      });
+    }
+    window.__reapplyGravity = ()=>{ if(gravityMode.on){ gravityMode(true); } };
+    window.gravityMode = gravityMode;
+    function blurMode(){ blurMode.on=!blurMode.on; document.body.style.backdropFilter=''; document.querySelector('main').style.filter = blurMode.on ? 'blur(1.5px)' : ''; toast(blurMode.on?'Blur mode on':'Blur mode off'); }
+    function speedMode(mode){
+      let st=document.getElementById('speedStyle');
+      if(!st){ st=document.createElement('style'); st.id='speedStyle'; document.head.appendChild(st); }
+      if(mode==='slow'){ st.textContent='*{animation-duration:2s !important; transition-duration:1s !important;}'; toast('Slow mode on'); }
+      else if(mode==='fast'){ st.textContent='*{animation-duration:.15s !important; transition-duration:.08s !important;}'; toast('Fast mode on'); }
+      else { st.textContent=''; toast('Speed normal'); }
+    }
+    function titleMode(){ const t=document.title; document.title = t==='hiplol — developer portfolio' ? '👀 hiplol is watching' : 'hiplol — developer portfolio'; toast('Title toggled'); }
+
+    // typed word easter eggs
+    window.addEventListener('keydown', (e)=>{
+      if(e.target.matches('input,textarea,select') || e.ctrlKey || e.metaKey || e.altKey) return;
+      if(e.key.length !== 1) return;
+      const b=egg.push(e.key);
+      if(egg.match('party')||egg.match('confetti')) { confettiBurst(); toast('Party mode!'); }
+      else if(egg.match('matrix')) { $('tMatrix').click(); }
+      else if(egg.match('rain')) { rainMode(); toast(rainMode.on?'Rain on':'Rain off'); }
+      else if(egg.match('snow')) { snowMode(); toast(snowMode.on?'Snow on':'Snow off'); }
+      else if(egg.match('disco')) { discoMode(); }
+      else if(egg.match('retro')) { retroMode(); }
+      else if(egg.match('invert')) { invertMode(); }
+      else if(egg.match('zen')) { zenMode(); }
+      else if(egg.match('glitch')) { glitchTitle(); }
+      else if(egg.match('debug')) { showDebug(); }
+      else if(egg.match('reset')) { $('resetSettings').click(); }
+      else if(egg.match('fps')) { fpsMode(); }
+      else if(egg.match('gravity')) { gravityMode(); }
+      else if(egg.match('blur')) { blurMode(); }
+      else if(egg.match('slow')) { speedMode('slow'); }
+      else if(egg.match('fast')) { speedMode('fast'); }
+      else if(egg.match('normal')) { speedMode('normal'); }
+      else if(egg.match('title')) { titleMode(); }
+      else if(egg.match('hiplol')) { confettiBurst(60); toast('You found the name egg!'); }
+    });
+
+    // click easter eggs
+    let logoClicks=0, logoTimer=null;
+    document.querySelector('.brand')?.addEventListener('click', (e)=>{ logoClicks++; clearTimeout(logoTimer); logoTimer=setTimeout(()=>logoClicks=0,1200); if(logoClicks>=5){ logoClicks=0; confettiBurst(80); toast('Secret: hiplol approves ✨'); } });
+    let avatarClicks=0, avatarTimer=null;
+    document.querySelector('.avatar')?.addEventListener('click', ()=>{ avatarClicks++; clearTimeout(avatarTimer); avatarTimer=setTimeout(()=>avatarClicks=0,1200); document.querySelector('.avatar').animate([{transform:'rotate(0deg)'},{transform:'rotate(360deg)'}],{duration:500}); if(avatarClicks>=5){ avatarClicks=0; discoMode(true); toast('Avatar secret unlocked!'); } });
+    document.querySelector('footer')?.addEventListener('dblclick', ()=>{ showDebug(); });
+
+    // hash easter eggs
+    function applyHashEgg(){
+      const h=(location.hash||'').toLowerCase();
+      if(h==='#party') confettiBurst();
+      if(h==='#matrix') { state.settings.matrix=true; applySettings(); }
+      if(h==='#snow') snowMode(true);
+      if(h==='#rain') rainMode(true);
+      if(h==='#debug') showDebug();
+      if(h==='#retro') retroMode(true);
+      if(h==='#zen') zenMode();
+      if(h==='#disco') discoMode(true);
+      if(h==='#invert') invertMode();
+    }
+    window.addEventListener('hashchange', applyHashEgg);
+    applyHashEgg();
+
+    // expose for power users
+    window.hiplol = { party:()=>confettiBurst(), matrix:()=>$('tMatrix').click(), snow:()=>snowMode(), rain:()=>rainMode(), disco:()=>discoMode(), retro:()=>retroMode(), debug:showDebug, reset:()=>$('resetSettings').click() };
 
     // init
     updateGreeting(); updateClock(); setInterval(updateClock,1000);

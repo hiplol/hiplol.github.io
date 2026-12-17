@@ -5,12 +5,6 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>hiplol — developer portfolio</title>
 <meta name="description" content="hiplol — developer portfolio. Tools, web apps, games and experiments.">
-<link rel="manifest" href="./portfolio.webmanifest">
-<meta name="theme-color" content="#07090d">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="hiplol">
-<link rel="apple-touch-icon" href="./portfolio-icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
@@ -227,38 +221,6 @@
     .control-dock{max-width:calc(100vw - 90px)}
   }
 
-/* i18n */
-.lang-toggle{padding:8px 12px;border-radius:10px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.04);color:var(--text);font-size:.88rem;font-weight:600}
-.lang-toggle:hover{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.2)}
-
-/* reveal */
-.reveal{opacity:0; transform:translateY(24px) scale(.985); transition:opacity .7s cubic-bezier(.2,.8,.2,1), transform .7s cubic-bezier(.2,.8,.2,1); will-change:opacity,transform}
-.reveal.visible{opacity:1; transform:none}
-.reveal-delay-1{transition-delay:.06s}.reveal-delay-2{transition-delay:.12s}.reveal-delay-3{transition-delay:.18s}
-
-/* magnetic/soft hover */
-.magnet{transition:transform .22s cubic-bezier(.2,.8,.2,1), box-shadow .22s ease, border-color .22s ease, background .22s ease; will-change:transform}
-
-/* animated ejudger border */
-.card.ejudger-glow{position:relative}
-.card.ejudger-glow::before{
-  content:""; position:absolute; inset:-1px; border-radius:inherit; padding:1px;
-  background:linear-gradient(120deg, rgba(163,230,53,.0), rgba(163,230,53,.75), rgba(125,211,252,.55), rgba(163,230,53,.0));
-  background-size:220% 220%;
-  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-  -webkit-mask-composite: xor; mask-composite: exclude;
-  animation:borderShift 5s linear infinite; pointer-events:none; opacity:.85;
-}
-@keyframes borderShift{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
-
-/* preview */
-.project-preview{position:absolute; top:16px; right:16px; width:74px; height:52px; border-radius:14px; overflow:hidden; border:1px solid rgba(255,255,255,.12); background:rgba(255,255,255,.04); box-shadow:0 10px 28px rgba(0,0,0,.28); transition:transform .25s ease, width .25s ease, height .25s ease, box-shadow .25s ease; z-index:3}
-.project-preview img,.project-preview svg{width:100%;height:100%;object-fit:cover;display:block}
-.card:hover .project-preview{transform:translateY(-2px) scale(1.02)}
-.project-preview:hover{width:220px;height:140px;box-shadow:0 18px 40px rgba(0,0,0,.35)}
-.card.has-preview .card-top{padding-right:92px}
-@media (max-width:680px){.project-preview{width:62px;height:44px}.project-preview:hover{width:160px;height:110px}.card.has-preview .card-top{padding-right:76px}}
-
 </style>
 </head>
 <body>
@@ -307,11 +269,10 @@
     <div class="nav-inner">
       <a class="brand" href="#"><span class="brand-mark"></span>hiplol</a>
       <div class="nav-links">
-        <a href="#projects" data-i18n="nav.projects">Projects</a>
+        <a href="#projects">Projects</a>
         <a href="https://github.com/hiplol" target="_blank" rel="noopener">GitHub</a>
-        <a href="#" id="installAppBtn" data-i18n="nav.install">Install app</a>
-        <a href="#" id="langToggle" class="lang-toggle">RU</a>
-        <a class="nav-cta" href="https://github.com/hiplol" target="_blank" rel="noopener" data-i18n="nav.follow">Follow</a>
+        <a href="#" id="langToggle" style="padding:8px 12px;border-radius:10px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.04);color:var(--text);font-size:.88rem;font-weight:600">RU</a>
+        <a class="nav-cta" href="https://github.com/hiplol" target="_blank" rel="noopener">Follow</a>
       </div>
     </div>
   </nav>
@@ -320,13 +281,13 @@
     <section class="hero">
       <div class="hero-grid">
         <div>
-          <div class="eyebrow"><span class="dot"></span><span id="status-text" data-i18n="hero.status">Building useful things</span></div>
-          <h1><span data-i18n="hero.title1">Developer building</span> <span class="gradient" data-i18n="hero.title2">useful products</span>.</h1>
-          <p class="lead"><span data-i18n="hero.lead">I'm hiplol — I make practical tools, web experiments, and projects that solve real problems. From code analysis for contests to small products people can actually use.</span></p>
+          <div class="eyebrow"><span class="dot"></span><span id="status-text">Building useful things</span></div>
+          <h1>Developer building <span class="gradient">useful products</span>.</h1>
+          <p class="lead">I'm hiplol — I make practical tools, web experiments, and projects that solve real problems. From code analysis for contests to small products people can actually use.</p>
           <p id="typewriter" style="margin-top:14px;color:#c8d7b0;font-size:.96rem;min-height:1.5em"></p>
           <div class="hero-actions">
-            <a class="btn btn-primary" href="#projects"><span data-i18n="hero.viewProjects">View projects</span> <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-5 5 5-5 5"/></svg></a>
-            <a class="btn btn-secondary" href="https://github.com/hiplol" target="_blank" rel="noopener"><svg fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg><span data-i18n="hero.githubProfile">GitHub profile</span></a>
+            <a class="btn btn-primary" href="#projects">View projects <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-5 5 5-5 5"/></svg></a>
+            <a class="btn btn-secondary" href="https://github.com/hiplol" target="_blank" rel="noopener"><svg fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>GitHub profile</a>
           </div>
         </div>
 
@@ -375,10 +336,10 @@
     <section class="section" id="projects">
       <div class="section-head">
         <div>
-          <div class="section-kicker" data-i18n="work.kicker">Selected work</div>
-          <h2 class="section-title" data-i18n="work.title">Projects with real use</h2>
+          <div class="section-kicker">Selected work</div>
+          <h2 class="section-title">Projects with real use</h2>
         </div>
-        <p class="section-desc" data-i18n="work.desc">A mix of tools, web apps, games, and experiments. Some are practical, some are playful — all are built to be used.</p>
+        <p class="section-desc">A mix of tools, web apps, games, and experiments. Some are practical, some are playful — all are built to be used.</p>
       </div>
 
       <div class="toolbar">
@@ -409,7 +370,7 @@
       <div>© <span id="year"></span> hiplol. Built with curiosity.</div>
       <div class="footer-links" style="display:flex;gap:16px;flex-wrap:wrap">
         <a href="https://github.com/hiplol" target="_blank" rel="noopener">GitHub</a>
-        <a href="#projects" data-i18n="footer.projects">Projects</a>
+        <a href="#projects">Projects</a>
       </div>
     </div>
   </footer>
@@ -977,6 +938,7 @@
 
 
 
+
 <script>
 (() => {
   const map = {
@@ -999,120 +961,11 @@
     const btn=document.getElementById('langToggle'); if(btn) btn.textContent = lang==='en'?'RU':'EN';
     document.documentElement.lang=lang;
   }
-  function setLang(lang){ localStorage.setItem('site_lang',lang); apply(lang); setTimeout(()=>apply(lang),400); setTimeout(()=>apply(lang),1200); }
+  function setLang(lang){ localStorage.setItem('site_lang',lang); apply(lang); setTimeout(()=>apply(lang),600); }
   document.addEventListener('DOMContentLoaded', ()=>{
     const btn=document.getElementById('langToggle');
     if(btn) btn.addEventListener('click',(e)=>{ e.preventDefault(); setLang((localStorage.getItem('site_lang')||'en')==='en'?'ru':'en'); });
     setLang(localStorage.getItem('site_lang')||'en');
-  });
-})();
-</script>
-<script>
-(() => {
-  // smooth reveal
-  const revealTargets = () => {
-    const sels = ['.hero-grid > div', '.stats .stat', '.section-head > *', '.card', '.footer-inner > *'];
-    document.querySelectorAll(sels.join(',')).forEach((el, i) => {
-      if (!el.classList.contains('reveal')) {
-        el.classList.add('reveal');
-        el.classList.add('reveal-delay-' + ((i % 3) + 1));
-      }
-    });
-  };
-  revealTargets();
-  const revealEls = Array.from(document.querySelectorAll('.reveal'));
-  if ('IntersectionObserver' in window) {
-    const io = new IntersectionObserver((entries)=>{
-      entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('visible'); io.unobserve(e.target);} });
-    }, {threshold:0.12});
-    revealEls.forEach(el=>io.observe(el));
-    // fallback: if IO doesn't fire (file:// quirks), show everything
-    setTimeout(()=>revealEls.forEach(el=>el.classList.add('visible')), 800);
-  } else {
-    revealEls.forEach(el=>el.classList.add('visible'));
-  }
-
-  // animated counters
-  function animateCount(el){
-    const raw = (el.textContent || '').trim();
-    const m = raw.match(/^(\d+)(\+?)$/);
-    if (!m) return;
-    const target = parseInt(m[1],10); const suffix = m[2]||'';
-    const start = performance.now(); const dur = 1200;
-    function tick(now){
-      const t = Math.min(1, (now-start)/dur);
-      const ease = 1 - Math.pow(1-t, 3);
-      el.textContent = Math.floor(ease*target) + suffix;
-      if (t < 1) requestAnimationFrame(tick); else el.textContent = target + suffix;
-    }
-    requestAnimationFrame(tick);
-  }
-  const counterIO = new IntersectionObserver((entries)=>{
-    entries.forEach(e=>{ if(e.isIntersecting){ animateCount(e.target); counterIO.unobserve(e.target);} });
-  }, {threshold:0.6});
-  document.querySelectorAll('.stat .num').forEach(el=>counterIO.observe(el));
-
-  // magnetic hover (lightweight)
-  const canHover = window.matchMedia && window.matchMedia('(hover:hover) and (pointer:fine)').matches;
-  if (canHover) {
-    const bindMagnet = (el, strength=5) => {
-      if (el.__magnet) return; el.__magnet = true; el.classList.add('magnet');
-      let raf=0;
-      el.addEventListener('mousemove', (e)=>{
-        const r = el.getBoundingClientRect();
-        const x = e.clientX - r.left, y = e.clientY - r.top;
-        const rx = ((y / r.height) - 0.5) * -strength;
-        const ry = ((x / r.width) - 0.5) * strength;
-        cancelAnimationFrame(raf);
-        raf = requestAnimationFrame(()=>{ el.style.transform = `perspective(900px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg) translateY(-2px)`; });
-      });
-      el.addEventListener('mouseleave', ()=>{ cancelAnimationFrame(raf); el.style.transform=''; });
-    };
-    document.querySelectorAll('.btn,.nav-cta,.dock-btn,.lang-toggle').forEach(el => bindMagnet(el, 5));
-    // only light hover for cards (no mousemove)
-    document.querySelectorAll('.card,.stat').forEach(el=>{ el.classList.add('magnet'); });
-  }
-
-  // mark ejudger card
-  document.querySelectorAll('.card').forEach(el=>{ if((el.textContent||'').toLowerCase().includes('ejudger')) el.classList.add('ejudger-glow'); });
-})();
-</script>
-<script>
-(() => {
-  // PWA service worker
-  if ('serviceWorker' in navigator) {
-    window.addEventListener('load', () => {
-      navigator.serviceWorker.register('./portfolio-sw.js').catch(() => {});
-    });
-  }
-
-  // Install prompt (Chrome/Android/Desktop)
-  let deferredPrompt = null;
-  const btn = document.getElementById('installAppBtn');
-  window.addEventListener('beforeinstallprompt', (e) => {
-    e.preventDefault();
-    deferredPrompt = e;
-    if (btn) { btn.style.display = ''; btn.textContent = 'Install app'; }
-  });
-  if (btn) {
-    btn.addEventListener('click', async (e) => {
-      e.preventDefault();
-      if (!deferredPrompt) {
-        const isIos = /iphone|ipad|ipod/i.test(navigator.userAgent);
-        alert(isIos
-          ? 'To install on iPhone/iPad: tap Share (⬆️) in Safari, then "Add to Home Screen".'
-          : 'To install: open browser menu (⋮) and tap "Install app" / "Add to Home screen".');
-        return;
-      }
-      deferredPrompt.prompt();
-      try { await deferredPrompt.userChoice; } catch {}
-      deferredPrompt = null;
-      btn.style.display = 'none';
-    });
-  }
-  window.addEventListener('appinstalled', () => {
-    deferredPrompt = null;
-    if (btn) btn.style.display = 'none';
   });
 })();
 </script>

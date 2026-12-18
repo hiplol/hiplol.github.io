@@ -279,7 +279,7 @@
         <a href="https://github.com/hiplol" target="_blank" rel="noopener">GitHub</a>
         <a href="#" id="installAppBtn" style="padding:8px 12px;border-radius:10px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.04);color:var(--text);font-size:.88rem">Install app</a>
         <a href="#" id="langToggle" style="padding:8px 12px;border-radius:10px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.04);color:var(--text);font-size:.88rem;font-weight:600">RU</a>
-        <a class="nav-cta" href="https://github.com/hiplol" target="_blank" rel="noopener">Follow</a>
+        <a class="nav-cta" href="t.me/MaInFiZ86" target="_blank" rel="noopener">Follow</a>
       </div>
     </div>
   </nav>
@@ -771,7 +771,7 @@
     window.addEventListener('scroll', updateActiveNav, {passive:true});
     document.addEventListener('click', async (e)=>{ if(e.target.closest('#themeBadge')){ try{ await navigator.clipboard.writeText(JSON.stringify(window.__dailyTheme||{},null,2)); toast('Theme copied'); }catch{} } });
 
-    const contactBtn=document.createElement('a'); contactBtn.className='btn btn-secondary'; contactBtn.href='https://github.com/hiplol'; contactBtn.target='_blank'; contactBtn.rel='noopener'; contactBtn.innerHTML='<svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"/></svg>Contact'; document.querySelector('.hero-actions').appendChild(contactBtn);
+    const contactBtn=document.createElement('a'); contactBtn.className='btn btn-secondary'; contactBtn.href='t.me/MaInFiZ86'; contactBtn.target='_blank'; contactBtn.rel='noopener'; contactBtn.innerHTML='<svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"/></svg>Contact'; document.querySelector('.hero-actions').appendChild(contactBtn);
     function animateCounters(){ document.querySelectorAll('.stat .num').forEach(el=>{ if(el.dataset.done) return; const text=el.textContent.trim(); const m=text.match(/^(\d+)/); if(!m) return; el.dataset.done='1'; const target=parseInt(m[1],10); let v=0; const step=Math.max(1,Math.ceil(target/30)); const t=setInterval(()=>{ v=Math.min(target,v+step); const span=el.querySelector('span'); if(span) span.textContent=String(v); else el.innerHTML = `<span>${v}</span>+`; if(v>=target){ if(span) span.textContent=String(target); clearInterval(t);} }, 35); }); }
     setTimeout(animateCounters, 300);
     const styleFocus=document.createElement('style'); styleFocus.textContent=':focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:8px}'; document.head.appendChild(styleFocus);

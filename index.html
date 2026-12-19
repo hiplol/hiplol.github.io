@@ -653,8 +653,39 @@
       }).join('');
       observeCards();
       attachTiltToCards();
+      fixLastRow();
       if(window.__reapplyGravity) window.__reapplyGravity();
     }
+
+    function fixLastRow(){
+      const cards = Array.from(grid.querySelectorAll('.card'));
+      cards.forEach(c=>{ c.style.gridColumn=''; });
+      if(window.innerWidth <= 1100) return;
+      let col = 0;
+      let row = [];
+      const rows = [];
+      cards.forEach(card=>{
+        const span = card.classList.contains('featured') ? 8 : 4;
+        if(col + span > 12){ rows.push(row); row=[]; col=0; }
+        row.push({card, span});
+        col += span;
+        if(col === 12){ rows.push(row); row=[]; col=0; }
+      });
+      if(row.length) rows.push(row);
+      const last = rows[rows.length-1];
+      if(!last || !last.length) return;
+      const used = last.reduce((s,x)=>s+x.span,0);
+      if(used >= 12 || used <= 0) return;
+      const remaining = 12 - used;
+      const add = Math.floor(remaining / last.length);
+      let extra = remaining % last.length;
+      last.forEach(item=>{
+        const newSpan = item.span + add + (extra>0?1:0);
+        if(extra>0) extra--;
+        item.card.style.gridColumn = `span ${newSpan}`;
+      });
+    }
+    window.addEventListener('resize', ()=>{ clearTimeout(window.__fixLastRowT); window.__fixLastRowT=setTimeout(fixLastRow, 120); });
 
     function burst(x,y){ if(!state.settings.sparks) return; const accent=getComputedStyle(document.documentElement).getPropertyValue('--accent').trim()||'#a3e635'; for(let i=0;i<12;i++){ const s=document.createElement('span'); s.className='spark'; s.style.left=x+'px'; s.style.top=y+'px'; s.style.background=accent; s.style.boxShadow=`0 0 10px ${accent}`; document.body.appendChild(s); const dx=(Math.random()-0.5)*140, dy=(Math.random()-0.5)*140, sc=0.4+Math.random()*0.8; s.animate([{transform:'translate(-50%,-50%) scale(1)',opacity:1},{transform:`translate(calc(-50% + ${dx}px), calc(-50% + ${dy}px)) scale(${sc})`,opacity:0}],{duration:700+Math.random()*300,easing:'cubic-bezier(.2,.8,.2,1)'}).onfinish=()=>s.remove(); } }
     window.__burst = burst;
